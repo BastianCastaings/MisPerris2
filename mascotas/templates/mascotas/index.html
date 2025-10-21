@@ -1,0 +1,116 @@
+{% extends "mascotas/base.html" %}
+{% load static %}
+{% block content %}
+<header
+  class="hero"
+  style="
+    background-image: url('static/images/tengo-un-perro-sh.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+  "
+>
+  <div class="hero-content">
+  <h1>Mascotas Felices en Mis Perris</h1>
+  <p>¿Cuál es tu mascota favorita?</p>
+  <button>Leer Más</button>
+</div>
+</header>
+
+<section class="welcome" style="text-align: center; padding: 20px">
+  <h2>Bienvenidos a nuestro club</h2>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam eu accumsan
+    nulla. Integer egestas ipsum id ipsum quisquam dolorum pariatur. Impedit rem
+    cupiditate sit reprehenderit? Cumque aliquid at fugit dolorum!
+  </p>
+</section>
+<section class="blog-latest" style="text-align: center; margin: 40px 0">
+  <h3
+    style="font-family: 'Comic Sans MS', cursive, sans-serif; font-weight: bold"
+  >
+    Lo último de nuestro blog
+  </h3>
+  <div
+    style="display: flex; justify-content: center; gap: 40px; margin-top: 20px"
+  >
+    <div>
+      <img
+        src="{% static 'images/p1.jpg' %}"
+        alt="Perros con amigos"
+        style="
+          width: 200px;
+          height: 200px;
+          object-fit: cover;
+          border-radius: 8px;
+        "
+      />
+      <div style="margin-top: 10px; font-weight: bold">Perros con amigos</div>
+    </div>
+    <div>
+      <img
+        src="{% static 'images/p2.jpg' %}"
+        alt="Simpática perruna"
+        style="
+          width: 200px;
+          height: 200px;
+          object-fit: cover;
+          border-radius: 8px;
+        "
+      />
+      <div style="margin-top: 10px; font-weight: bold">Simpática perruna</div>
+    </div>
+    <div>
+      <img
+        src="{% static 'images/p3.jpg' %}"
+        alt="La linda mascota"
+        style="
+          width: 200px;
+          height: 200px;
+          object-fit: cover;
+          border-radius: 8px;
+        "
+      />
+      <div style="margin-top: 10px; font-weight: bold">La linda mascota</div>
+    </div>
+  </div>
+</section>
+<section style="background: #3a3a3a; padding: 40px 0; margin-top: 40px;">
+  <h4 style="color: #fff; text-align: center; font-family: 'Comic Sans MS', cursive, sans-serif; font-weight: bold;">
+    Para muchos de nosotros las mascotas son miembros de la familia
+  </h4>
+  <div style="display: flex; justify-content: center; gap: 40px; margin-top: 30px;">
+    <div style="text-align: center;">
+      <img src="{% static 'images/perro1.jpg' %}" alt="Lulo" style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 6px solid #fff;">
+      <div style="color: #fff; margin-top: 10px; font-family: 'Comic Sans MS', cursive, sans-serif;">Lulo</div>
+    </div>
+    <div style="text-align: center;">
+      <img src="{% static 'images/perro2.jpg' %}" alt="Perruno" style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 6px solid #fff;">
+      <div style="color: #fff; margin-top: 10px; font-family: 'Comic Sans MS', cursive, sans-serif;">Perruno</div>
+    </div>
+    <div style="text-align: center;">
+      <img src="{% static 'images/perro3.jpg' %}" alt="Lilo" style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 6px solid #fff;">
+      <div style="color: #fff; margin-top: 10px; font-family: 'Comic Sans MS', cursive, sans-serif;">Lilo</div>
+    </div>
+    <div style="text-align: center;">
+      <img src="{% static 'images/perro4.jpg' %}" alt="Tuno" style="width: 160px; height: 160px; object-fit: cover; border-radius: 50%; border: 6px solid #fff;">
+      <div style="color: #fff; margin-top: 10px; font-family: 'Comic Sans MS', cursive, sans-serif;">Tuno</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #007000; color: #fff; padding: 20px 0; margin-top: 0;">
+  <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: auto;">
+    <div>
+      <!-- Iconos de redes sociales -->
+      <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.5em;"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.5em;"><i class="fab fa-instagram"></i></a>
+      <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.5em;"><i class="fab fa-twitter"></i></a>
+    </div>
+    <div style="font-family: 'Comic Sans MS', cursive, sans-serif;">
+      Mis Perris © 2025
+    </div>
+  </div>
+</footer>
+{% endblock %}

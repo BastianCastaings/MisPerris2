@@ -1,0 +1,43 @@
+{% extends 'mascotas/base.html' %}
+
+{% block title %}Solicitudes - Mis Perris{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Solicitudes</h2>
+  <a href="{% url 'mascotas:agregar_solicitud' %}" class="btn btn-primary mb-3">Nueva Solicitud</a>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Mascota</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for solicitud in solicitudes %}
+      <tr>
+        <td>{{ solicitud.id }}</td>
+        <td>{{ solicitud.cliente.nombre }}</td>
+        <td>{{ solicitud.mascota.nombre }}</td>
+        <td>{{ solicitud.fecha|date:"d/m/Y" }}</td>
+        <td>{{ solicitud.estado }}</td>
+        <td>
+            <a href="{% url 'mascotas:agregar_solicitud' %}" class="btn btn-success btn-sm">Nueva</a>
+            <a href="{% url 'mascotas:editar_solicitud' solicitud.id %}" class="btn btn-warning btn-sm">Editar</a>
+            <a href="{% url 'mascotas:eliminar_solicitud' solicitud.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" class="text-center">No hay solicitudes registradas.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

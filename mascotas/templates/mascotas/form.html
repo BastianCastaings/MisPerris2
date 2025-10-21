@@ -1,0 +1,113 @@
+{% extends 'mascotas/base.html' %}
+{% block title %}Formulario de Adopción - Mis Perris{% endblock %}
+{% load static %}
+
+{% block content %}
+<header
+  class="hero"
+  style="
+    background-image: url('{% static 'images/Captura de pantalla 2025-10-09 141805.png' %}');
+    background-size: cover;
+    background-position: center;
+    color: white;
+  "
+>
+  <div class="hero-content">
+    <h1>Mascotas Felices en Mis Perris</h1>
+    <p>¡Ayuda a darle un hogar a un perrito!</p>
+    <button>Leer Más</button>
+  </div>
+</header>
+
+<section class="welcome" style="text-align: center; padding: 20px">
+  <h2>Formulario de adopción</h2>
+  <p>
+    Completa el siguiente formulario para adoptar una mascota.  
+    Solo debes seleccionar el perrito que deseas adoptar y enviar tu solicitud.
+  </p>
+</section>
+
+<!-- Sección del formulario -->
+<section style="background-color: #0d3b66; padding: 60px 0;">
+  <div style="max-width: 600px; margin: auto; text-align: center;">
+
+    <!-- Título del formulario -->
+    <div style="
+      background-color: #00bfff;
+      color: white;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      font-size: 1.8em;
+      font-weight: bold;
+      padding: 15px 0;
+      border-radius: 8px 8px 0 0;
+      margin-bottom: 30px;
+    ">
+      Solicitud de Adopción
+    </div>
+
+    <!-- Contenedor de los campos -->
+    <div style="
+      background-color: #f8f9fa;
+      padding: 30px;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      border-top: 4px solid #e63946;
+    ">
+      {% if messages %}
+        {% for m in messages %}
+          <div class="alert alert-{{ m.tags|default:'info' }}">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+        <div style="margin-bottom: 20px;">
+          <label class="form-label" style="font-weight: bold;">Selecciona la mascota que deseas adoptar:</label>
+          {{ form.mascota }}
+          {{ form.mascota.errors }}
+        </div>
+
+        <button type="submit" style="
+          background-color: #e63946;
+          color: white;
+          border: none;
+          padding: 10px 30px;
+          border-radius: 5px;
+          margin-top: 25px;
+          cursor: pointer;
+        ">Enviar Solicitud</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="
+  background: #007000;
+  color: #fff;
+  padding: 20px 0;
+  position: relative;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  margin-top: auto;
+">
+  <div style="
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+  ">
+    <div>
+      <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.5em;"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.5em;"><i class="fab fa-instagram"></i></a>
+      <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.5em;"><i class="fab fa-twitter"></i></a>
+    </div>
+    <div style="font-family: 'Comic Sans MS', cursive, sans-serif;">
+      Mis Perris © 2025
+    </div>
+  </div>
+</footer>
+{% endblock %}
+

@@ -1,0 +1,20 @@
+{% extends 'mascotas/base.html' %}
+{% block title %}Panel de administración - Mis Perris{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Panel de administración</h2>
+
+  <div class="row g-3">
+    <div class="col-md-4"><div class="card p-3">Mascotas: <strong>{{ total_mascotas }}</strong></div></div>
+    <div class="col-md-4"><div class="card p-3">Clientes: <strong>{{ total_clientes }}</strong></div></div>
+    <div class="col-md-4"><div class="card p-3">Solicitudes: <strong>{{ total_solicitudes }}</strong></div></div>
+  </div>
+
+  <div class="mt-4 d-flex gap-2 flex-wrap">
+    <a href="{% url 'mascotas:agregar_mascota' %}" class="btn btn-success">Agregar Mascota</a>
+    <a href="{% url 'mascotas:lista_mascotas' %}" class="btn btn-secondary">Gestionar Mascotas</a>
+    <a href="{% url 'mascotas:lista_solicitudes' %}" class="btn btn-warning">Gestionar Solicitudes</a>
+    <a href="{% url 'mascotas:logout' %}" class="btn btn-danger">Cerrar sesión</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+{% block title %}Galería{% endblock %}
+{% block content %}
+<header
+  class="hero"
+  style="
+    background-image: url('{% static 'images/tengo-un-perro-sh.jpg' %}');
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0;
+  "
+>
+  <div class="hero-content">
+  <h1>Mascotas Felices en Mis Perris</h1>
+  <p>¿Cuál es tu mascota favorita?</p>
+  <button>Leer Más</button>
+</div>
+</header>
+<section class="welcome" style="text-align: center; padding: 20px">
+  <h2>Galeria de imagenes</h2>
+  <p>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam eu accumsan
+    nulla. Integer egestas ipsum id ipsum quisquam dolorum pariatur. Impedit rem
+    cupiditate sit reprehenderit? Cumque aliquid at fugit dolorum!
+  </p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; max-width: 1680px; margin: 0 auto;">
+  <!-- Agrega cada perro manualmente aquí -->
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro1.jpg' %}" alt="Perruno" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Perruno</p>
+  </div>
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro2.jpg' %}" alt="Cachito" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Cachito</p>
+  </div>
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro3.jpg' %}" alt="Popin" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Popin</p>
+  </div>
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro4.jpg' %}" alt="Lobo" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Lobo</p>
+  </div>
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro5.jpg' %}" alt="Chino" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Chino</p>
+  </div>
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro6.jpg' %}" alt="Ramoncito" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Ramoncito</p>
+  </div>
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro7.jpg' %}" alt="Chuleta" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Chuleta</p>
+  </div>
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro8.jpg' %}" alt="Ramiro" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Ramiro</p>
+  </div>
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro9.jpg' %}" alt="Lulo" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Lulo</p>
+  </div>
+  <div style="width: 400px; flex: 0 0 22%; text-align: center; border: 1px solid #ddd; border-radius: 10px; padding: 20px;">
+    <img src="{% static 'images/perro10.jpg' %}" alt="Pin Pon" style="width: 360px; height: 360px; object-fit: cover; border-radius: 5px;">
+    <p style="margin: 20px 0; font-weight: bold;">Pin Pon</p>
+  </div>
+</div>
+<!-- Footer -->
+<footer style="background: #007000; color: #fff; padding: 20px 0; margin-top: 0;">
+  <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: auto;">
+    <div>
+      <!-- Iconos de redes sociales -->
+      <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.5em;"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.5em;"><i class="fab fa-instagram"></i></a>
+      <a href="#" style="color: #fff; margin-right: 15px; font-size: 1.5em;"><i class="fab fa-twitter"></i></a>
+    </div>
+    <div style="font-family: 'Comic Sans MS', cursive, sans-serif;">
+      Mis Perris © 2025
+    </div>
+  </div>
+</footer>
+{% endblock %}

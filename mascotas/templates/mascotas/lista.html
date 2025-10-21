@@ -1,0 +1,37 @@
+{% extends 'mascotas/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Lista de Mascotas</h2>
+  <a href="{% url 'mascotas:agregar_mascota' %}" class="btn btn-primary mb-3">Agregar Mascota</a>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Raza</th>
+        <th>Edad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for mascota in mascotas %}
+      <tr>
+        <td>{{ mascota.id }}</td>
+        <td>{{ mascota.nombre }}</td>
+        <td>{{ mascota.raza }}</td>
+        <td>{{ mascota.edad }}</td>
+        <td>
+          <a href="{% url 'mascotas:agregar_mascota' %}">Agregar</a>
+          <a href="{% url 'mascotas:editar_mascota' mascota.id %}">Editar</a>
+          <a href="{% url 'mascotas:eliminar_mascota' mascota.id %}">Eliminar</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" class="text-center">No hay mascotas registradas</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'mascotas/base.html' %}
+{% block title %}Crear cuenta - Mis Perris{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 640px;">
+  <h2 class="mb-3">Crear cuenta</h2>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {# Si pasas un ModelForm llamado "form" (ClienteForm) #}
+    {{ form.non_field_errors }}
+
+    <div class="mb-3">
+      {{ form.nombre.label_tag }}
+      {{ form.nombre }}
+      {{ form.nombre.errors }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.apellido.label_tag }}
+      {{ form.apellido }}
+      {{ form.apellido.errors }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.correo.label_tag }}
+      {{ form.correo }}
+      {{ form.correo.errors }}
+    </div>
+
+    <div class="mb-3">
+      {{ form.telefono.label_tag }}
+      {{ form.telefono }}
+      {{ form.telefono.errors }}
+    </div>
+
+    {# Incluye otros campos de ClienteForm si los tienes (run, dirección, etc.) #}
+    {% if form.run_cliente %}
+      <div class="mb-3">
+        {{ form.run_cliente.label_tag }}
+        {{ form.run_cliente }}
+        {{ form.run_cliente.errors }}
+      </div>
+    {% endif %}
+    {% if form.direccion %}
+      <div class="mb-3">
+        {{ form.direccion.label_tag }}
+        {{ form.direccion }}
+        {{ form.direccion.errors }}
+      </div>
+    {% endif %}
+
+    <button type="submit" class="btn btn-success">Registrarse</button>
+    <a class="btn btn-link" href="{% url 'mascotas:login' %}">Ya tengo cuenta</a>
+  </form>
+</div>
+{% endblock %}
