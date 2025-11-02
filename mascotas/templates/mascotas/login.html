@@ -1,70 +1,27 @@
 {% extends 'mascotas/base.html' %}
-{% block title %}Iniciar sesión - Mis Perris{% endblock %}
+{% block title %}Iniciar sesión - Administrador{% endblock %}
 
 {% block content %}
-<div class="container mt-4" style="max-width: 640px;">
-  <h2 class="mb-3">Iniciar sesión</h2>
+<div class="container mt-5" style="max-width: 500px;">
+  <h2 class="text-center mb-4">Administrador</h2>
 
-  <form method="post" novalidate>
+  <form method="post" style="background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
     {% csrf_token %}
 
-    <!-- Tipo de acceso -->
     <div class="mb-3">
-      <label class="form-label d-block">Ingresar como:</label>
-      <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="tipo" id="tipo_cliente" value="cliente" checked>
-        <label class="form-check-label" for="tipo_cliente">Cliente</label>
-      </div>
-      <div class="form-check form-check-inline">
-        <input class="form-check-input" type="radio" name="tipo" id="tipo_admin" value="admin">
-        <label class="form-check-label" for="tipo_admin">Administrador</label>
-      </div>
+      <label for="correo" class="form-label">Correo electrónico</label>
+      <input type="email" name="correo" id="correo" class="form-control"
+             placeholder="administrador@admin.com" required>
     </div>
 
-    <!-- Campos cliente -->
-    <div id="cliente-fields">
-      <div class="mb-3">
-        <label for="correo" class="form-label">Correo del cliente</label>
-        <input type="email" class="form-control" id="correo" name="correo" placeholder="cliente@correo.com"
-               value="{{ correo_value|default:'' }}">
-        <div class="form-text">Usaremos tu correo para identificar tu cuenta.</div>
-      </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Contraseña</label>
+      <input type="password" name="password" id="password" class="form-control"
+             placeholder="admin1234" required>
     </div>
 
-    <!-- Campos admin -->
-    <div id="admin-fields" style="display:none;">
-      <div class="mb-3">
-        <label for="password" class="form-label">Contraseña de administrador</label>
-        <input type="password" class="form-control" id="password" name="password" placeholder="••••">
-        <div class="form-text">Clave demo: 1234</div>
-      </div>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Entrar</button>
-    <a class="btn btn-link" href="{% url 'mascotas:register' %}">Crear cuenta</a>
+    <button type="submit" class="btn btn-success w-100">Iniciar sesión</button>
   </form>
 </div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const tipoCliente = document.getElementById('tipo_cliente');
-    const tipoAdmin = document.getElementById('tipo_admin');
-    const clienteFields = document.getElementById('cliente-fields');
-    const adminFields = document.getElementById('admin-fields');
-
-    function toggleFields() {
-      if (tipoAdmin.checked) {
-        adminFields.style.display = 'block';
-        clienteFields.style.display = 'none';
-      } else {
-        adminFields.style.display = 'none';
-        clienteFields.style.display = 'block';
-      }
-    }
-
-    tipoCliente.addEventListener('change', toggleFields);
-    tipoAdmin.addEventListener('change', toggleFields);
-    toggleFields(); // estado inicial
-  });
-</script>
 {% endblock %}
+

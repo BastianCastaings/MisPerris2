@@ -15,6 +15,7 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),
     path('register/', views.register_view, name='register'),
     path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('cambiar-estado/<int:id>/', views.cambiar_estado_solicitud, name='cambiar_estado_solicitud'),
 
     # CRUD Mascotas
     path('mascotas/', views.lista_mascotas, name='lista_mascotas'),
@@ -33,4 +34,5 @@ urlpatterns = [
     path('solicitudes/agregar/', views.agregar_solicitud, name='agregar_solicitud'),
     path('solicitudes/editar/<int:id>/', views.editar_solicitud, name='editar_solicitud'),
     path('solicitudes/eliminar/<int:id>/', views.eliminar_solicitud, name='eliminar_solicitud'),
+    path('solicitudes/buscar/', views.buscar_solicitud_por_rut, name='buscar_solicitud_por_rut'),
 ]

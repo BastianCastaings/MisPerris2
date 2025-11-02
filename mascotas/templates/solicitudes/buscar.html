@@ -1,0 +1,42 @@
+{% extends 'mascotas/base.html' %}
+{% block title %}Buscar Solicitud por RUT{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Buscar Solicitud por RUT</h2>
+
+  <form method="post" class="mb-4">
+    {% csrf_token %}
+    <div class="input-group">
+      <input type="text" name="rut" class="form-control" placeholder="Ingrese RUT del cliente" value="{{ rut_busqueda }}">
+      <button class="btn btn-primary" type="submit">Buscar</button>
+    </div>
+  </form>
+
+  {% if solicitudes %}
+    <h5>Resultados:</h5>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Mascota</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in solicitudes %}
+        <tr>
+          <td>{{ s.id }}</td>
+          <td>{{ s.cliente.nombre }} {{ s.cliente.apellido }}</td>
+          <td>{{ s.mascota.nombre }}</td>
+          <td>{{ s.fecha|date:"d/m/Y" }}</td>
+          <td>{{ s.estado }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+{% endblock %}

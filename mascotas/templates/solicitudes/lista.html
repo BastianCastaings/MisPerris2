@@ -1,14 +1,27 @@
 {% extends 'mascotas/base.html' %}
-
-{% block title %}Solicitudes - Mis Perris{% endblock %}
+{% block title %}Gestión de Solicitudes{% endblock %}
 
 {% block content %}
 <div class="container mt-4">
-  <h2>Solicitudes</h2>
-  <a href="{% url 'mascotas:agregar_solicitud' %}" class="btn btn-primary mb-3">Nueva Solicitud</a>
+  <h2 class="text-center mb-4" style="font-family: 'Comic Sans MS', cursive;">Gestión de Solicitudes</h2>
 
-  <table class="table table-striped">
-    <thead>
+  <div class="text-end mb-3">
+    <a href="{% url 'mascotas:agregar_solicitud' %}" class="btn btn-success">
+      <i class="fas fa-plus-circle"></i> Nueva Solicitud
+    </a>
+  </div>
+
+  {% if messages %}
+    {% for m in messages %}
+      <div class="alert alert-{{ m.tags|default:'info' }} alert-dismissible fade show" role="alert">
+        {{ m }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <table class="table table-striped table-hover align-middle text-center shadow-sm">
+    <thead class="table-dark">
       <tr>
         <th>ID</th>
         <th>Cliente</th>
@@ -22,19 +35,31 @@
       {% for solicitud in solicitudes %}
       <tr>
         <td>{{ solicitud.id }}</td>
-        <td>{{ solicitud.cliente.nombre }}</td>
+        <td>{{ solicitud.cliente.nombre }} {{ solicitud.cliente.apellido }}</td>
         <td>{{ solicitud.mascota.nombre }}</td>
         <td>{{ solicitud.fecha|date:"d/m/Y" }}</td>
-        <td>{{ solicitud.estado }}</td>
         <td>
-            <a href="{% url 'mascotas:agregar_solicitud' %}" class="btn btn-success btn-sm">Nueva</a>
-            <a href="{% url 'mascotas:editar_solicitud' solicitud.id %}" class="btn btn-warning btn-sm">Editar</a>
-            <a href="{% url 'mascotas:eliminar_solicitud' solicitud.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+          <span class="badge
+            {% if solicitud.estado == 'Pendiente' %}bg-secondary
+            {% elif solicitud.estado == 'Aprobada' %}bg-success
+            {% elif solicitud.estado == 'Rechazada' %}bg-danger
+            {% endif %}">
+            {{ solicitud.estado }}
+          </span>
         </td>
-    </tr>
-    {% empty %}
-    <tr>
-        <td colspan="6" class="text-center">No hay solicitudes registradas.</td>
+        <td>
+          <a href="{% url 'mascotas:editar_solicitud' solicitud.id %}" class="btn btn-warning btn-sm">
+            <i class="fas fa-edit"></i> Editar
+          </a>
+          <a href="{% url 'mascotas:eliminar_solicitud' solicitud.id %}" class="btn btn-danger btn-sm"
+             onclick="return confirm('¿Estás seguro de eliminar esta solicitud?');">
+            <i class="fas fa-trash"></i> Eliminar
+          </a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" class="text-center text-muted">No hay solicitudes registradas.</td>
       </tr>
       {% endfor %}
     </tbody>

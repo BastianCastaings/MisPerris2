@@ -1,20 +1,93 @@
 {% extends 'mascotas/base.html' %}
-{% block title %}Panel de administración - Mis Perris{% endblock %}
+{% block title %}Panel del Administrador{% endblock %}
+
 {% block content %}
-<div class="container mt-4">
-  <h2>Panel de administración</h2>
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Panel del Administrador</h1>
 
-  <div class="row g-3">
-    <div class="col-md-4"><div class="card p-3">Mascotas: <strong>{{ total_mascotas }}</strong></div></div>
-    <div class="col-md-4"><div class="card p-3">Clientes: <strong>{{ total_clientes }}</strong></div></div>
-    <div class="col-md-4"><div class="card p-3">Solicitudes: <strong>{{ total_solicitudes }}</strong></div></div>
+  <!-- BOTÓN NUEVO -->
+  <div class="text-end mb-3">
+    <a href="{% url 'mascotas:buscar_solicitud_por_rut' %}" class="btn btn-info">
+    </a>
   </div>
 
-  <div class="mt-4 d-flex gap-2 flex-wrap">
-    <a href="{% url 'mascotas:agregar_mascota' %}" class="btn btn-success">Agregar Mascota</a>
-    <a href="{% url 'mascotas:lista_mascotas' %}" class="btn btn-secondary">Gestionar Mascotas</a>
-    <a href="{% url 'mascotas:lista_solicitudes' %}" class="btn btn-warning">Gestionar Solicitudes</a>
-    <a href="{% url 'mascotas:logout' %}" class="btn btn-danger">Cerrar sesión</a>
+  <!-- Estadísticas -->
+  <div class="row text-center mb-4">
+    <div class="col-md-4">
+      <div class="card bg-primary text-white">
+        <div class="card-body">
+          <h4>{{ total_mascotas }}</h4>
+          <p>Mascotas registradas</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-success text-white">
+        <div class="card-body">
+          <h4>{{ total_clientes }}</h4>
+          <p>Clientes registrados</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-warning text-white">
+        <div class="card-body">
+          <h4>{{ total_solicitudes }}</h4>
+          <p>Solicitudes totales</p>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Tabla de solicitudes -->
+  <h3 class="mt-5">Solicitudes de adopción</h3>
+  <table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Mascota</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for solicitud in solicitudes %}
+      <tr>
+        <td>{{ solicitud.id }}</td>
+        <td>{{ solicitud.cliente.nombre }} {{ solicitud.cliente.apellido }}</td>
+        <td>{{ solicitud.mascota.nombre }}</td>
+        <td>{{ solicitud.fecha }}</td>
+        <td>
+          <span class="badge 
+            {% if solicitud.estado == 'Enviado' %}bg-secondary
+            {% elif solicitud.estado == 'Revisión' %}bg-info
+            {% elif solicitud.estado == 'Aprobado' %}bg-success
+            {% elif solicitud.estado == 'Rechazado' %}bg-danger
+            {% endif %}">
+            {{ solicitud.estado }}
+          </span>
+        </td>
+        <td>
+          <form method="POST" action="{% url 'mascotas:cambiar_estado_solicitud' solicitud.id %}">
+            {% csrf_token %}
+            <select name="estado" class="form-select form-select-sm d-inline-block" style="width: auto;">
+              <option value="Enviado" {% if solicitud.estado == 'Enviado' %}selected{% endif %}>Enviado</option>
+              <option value="Revisión" {% if solicitud.estado == 'Revisión' %}selected{% endif %}>Revisión</option>
+              <option value="Aprobado" {% if solicitud.estado == 'Aprobado' %}selected{% endif %}>Aprobado</option>
+              <option value="Rechazado" {% if solicitud.estado == 'Rechazado' %}selected{% endif %}>Rechazado</option>
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary">Actualizar</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" class="text-center">No hay solicitudes registradas</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 </div>
 {% endblock %}
